@@ -1,0 +1,183 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+
+        body {
+            
+            background: linear-gradient(135deg, #003c04 0%, #c1ffe4 100%);
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background-image:url(https://t3.ftcdn.net/jpg/04/84/36/98/360_F_484369865_uGrJURH8FtldtXF9C9SfGqgx2xj0oWWA.jpg) ;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(0, 111, 19);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(159, 211, 171, 0.3);
+        }
+
+        .card {
+            background: rgb(118, 166, 110);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(159, 211, 171, 0.3);
+            
+        }
+
+        h2 {
+            color: #d8e5e0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f2efef;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+    
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #c2ffd4;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #094b01 0%, #6ae1bf 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            
+            
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 89, 1, 0.4);
+        }
+
+        .btn-secondary,.btn-sucess {
+            background: linear-gradient(135deg, #b5ebb5 0%, #4b765c 100%);
+        }
+
+
+        .result {
+            background: linear-gradient(135deg, #b5ebb5 0%, #4b765c 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .result h3 {
+            color: #033f04;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #004406;
+        }
+
+        .operations-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .operation-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #004406;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .operation-depot {
+            border-left-color: #004406;
+        }
+
+        .operation-retrait {
+            border-left-color: #004406;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #094b01 0%, #6ae1bf 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #56845c;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        footer{
+            text-align: center;
+            margin-top: 20px;
+            color:#003c04;
+            background-color: #b5ebb5;
+            padding: 20px;
+        }
+        

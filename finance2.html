@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'Intérêts Simples</title>
+    <link rel="stylesheet" href="finance2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Calculateur d'Intérêts Simples 💰</h1>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>Calcul Simple</h2>
+                <div class="input-group">
+                    <label>Capital Initial (DT)</label>
+                    <input type="number" id="capitalSimple" value="10000" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Taux d'Intérêt (%)</label>
+                    <input type="number" id="tauxSimple" value="5" min="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Durée</label>
+                    <input type="number" id="dureeSimple" value="3" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Unité de temps</label>
+                    <select id="uniteSimple">
+                        <option value="1">Années</option>
+                        <option value="0.0833">Mois</option>
+                        <option value="0.0027">Jours</option>
+                    </select>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn" onclick="calculerSimple()">Calculer</button>
+                </div>
+                <div id="resultatSimple"></div>
+            </div>
+
+            
+            <div class="card">
+                <h2>Gestion de Compte d'Épargne</h2>
+                <div class="input-group">
+                    <label>Capital Initial (DT)</label>
+                    <input type="number" id="capitalInitial" value="10000" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Taux d'Intérêt Annuel (%)</label>
+                    <input type="number" id="tauxCompte" value="5" min="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Date de début</label>
+                    <input type="date" id="dateDebut">
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-success" onclick="initialiserCompte()">Initialiser le Compte</button>
+                </div>
+                <div id="compteInfo"></div>
+            </div>
+        </div>
+
+        
+        <div class="card" id="operationsCard" style="display: none;">
+            <h2>Ajouter une Opération</h2>
+            <div class="grid">
+                <div>
+                    <div class="input-group">
+                        <label>Type d'opération</label>
+                        <select id="typeOperation">
+                            <option value="depot">Dépôt</option>
+                            <option value="retrait">Retrait</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Montant (DT)</label>
+                        <input type="number" id="montantOperation" min="0" value="1000">
+                    </div>
+                    <div class="input-group">
+                        <label>Date de l'opération</label>
+                        <input type="date" id="dateOperation">
+                    </div>
+                    <div style="text-align: center;">
+                        <button class="btn " onclick="ajouterOperation()">Ajouter l'opération</button>
+                        <button class="btn" onclick="calculerInteretsCompte()">Calculer les Intérêts</button>
+                        <button class="btn " onclick="reinitialiser()">Réinitialiser</button>
+                    </div>
+                </div>
+                <div>
+                    <h3>Opérations enregistrées</h3>
+                    <div class="operations-list" id="listeOperations"></div>
+                </div>
+            </div>
+            <div id="resultatCompte"></div>
+        </div>
+    </div>
+    <footer>
+        <p>✨Développé par : Syrine Borchani ✨</p>
+        <p>✨ syrine.borchani@ensi-uma.tn ✨ II1C </p>
+    </footer>
+
+    <script>
+        let compte = {
+            capitalInitial: 0,
+            taux: 0,
+            dateDebut: null,
+            operations: []
+        };
+
+        
+        document.getElementById('dateDebut').valueAsDate = new Date();
+        document.getElementById('dateOperation').valueAsDate = new Date();
+
+        function calculerSimple() {
+            const capital = parseFloat(document.getElementById('capitalSimple').value);
+            const taux = parseFloat(document.getElementById('tauxSimple').value) / 100;
+            const duree = parseFloat(document.getElementById('dureeSimple').value);
+            const unite = parseFloat(document.getElementById('uniteSimple').value);
+            
+            const dureeAnnees = duree * unite;
+            const interets = capital * taux * dureeAnnees;
+            const montantFinal = capital + interets;
+            
+            document.getElementById('resultatSimple').innerHTML = `
+                <div class="result">
+                    <h3>Résultats</h3>
+                    <div class="result-item">
+                        <span>Capital Initial:</span>
+                        <span>${capital.toFixed(2)} DT</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Taux d'Intérêt:</span>
+                        <span>${(taux * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Durée:</span>
+                        <span>${dureeAnnees.toFixed(4)} années</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Intérêts Gagnés:</span>
+                        <span>${interets.toFixed(2)} DT</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Montant Final:</span>
+                        <span>${montantFinal.toFixed(2)} DT</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initialiserCompte() {
+            compte.capitalInitial = parseFloat(document.getElementById('capitalInitial').value);
+            compte.taux = parseFloat(document.getElementById('tauxCompte').value) / 100;
+            compte.dateDebut = new Date(document.getElementById('dateDebut').value);
+            compte.operations = [];
+            
+            document.getElementById('operationsCard').style.display = 'block';
+            document.getElementById('dateOperation').value = document.getElementById('dateDebut').value;
+            
+            afficherInfoCompte();
+            afficherOperations();
+        }
+
+        function afficherInfoCompte() {
+            document.getElementById('compteInfo').innerHTML = `
+                <div class="result">
+                    <h3>Compte Initialisé</h3>
+                    <div class="result-item">
+                        <span>Capital Initial:</span>
+                        <span>${compte.capitalInitial.toFixed(2)} DT</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Taux Annuel:</span>
+                        <span>${(compte.taux * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Date de Début:</span>
+                        <span>${compte.dateDebut.toLocaleDateString('fr-FR')}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function ajouterOperation() {
+            const type = document.getElementById('typeOperation').value;
+            const montant = parseFloat(document.getElementById('montantOperation').value);
+            const date = new Date(document.getElementById('dateOperation').value);
+            
+            if (montant <= 0) {
+                alert('Le montant doit être positif');
+                return;
+            }
+            
+            if (date < compte.dateDebut) {
+                alert('La date de l\'opération doit être après la date de début du compte');
+                return;
+            }
+            
+            compte.operations.push({ type, montant, date });
+            compte.operations.sort((a, b) => a.date - b.date);
+            
+            afficherOperations();
+            document.getElementById('montantOperation').value = '1000';
+        }
+
+        function supprimerOperation(index) {
+            compte.operations.splice(index, 1);
+            afficherOperations();
+            document.getElementById('resultatCompte').innerHTML = '';
+        }
+
+        function afficherOperations() {
+            const liste = document.getElementById('listeOperations');
+            if (compte.operations.length === 0) {
+                liste.innerHTML = '<p style="color: #004406;">Aucune opération enregistrée</p>';
+                return;
+            }
+            
+            liste.innerHTML = compte.operations.map((op, index) => `
+                <div class="operation-item operation-${op.type}">
+                    <div>
+                        <strong style="color: ${op.type === 'depot' ? 'green' : 'red'};">${op.type === 'depot' ? '➕ Dépôt'  : '➖ Retrait'}</strong> <br>
+                        ${op.montant.toFixed(2)} DT - ${op.date.toLocaleDateString('fr-FR')}
+                    </div>
+                    <button class="delete-btn" onclick="supprimerOperation(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function calculerInteretsCompte() {
+            if (compte.operations.length === 0) {
+                alert('Ajoutez au moins une opération pour voir l\'évolution du compte');
+                return;
+            }
+            
+            const dateFin = new Date(compte.operations[compte.operations.length - 1].date);
+            const periodes = [];
+            let capitalCourant = compte.capitalInitial;
+            let dateDebut = new Date(compte.dateDebut);
+            
+            compte.operations.forEach((op, index) => {
+                const dureeAnnees = (op.date - dateDebut) / (365.25 * 24 * 60 * 60 * 1000);
+                const interets = capitalCourant * compte.taux * dureeAnnees;
+                
+                periodes.push({
+                    dateDebut: new Date(dateDebut),
+                    dateFin: new Date(op.date),
+                    capital: capitalCourant,
+                    duree: dureeAnnees,
+                    interets: interets
+                });
+                
+                if (op.type === 'depot') {
+                    capitalCourant += op.montant;
+                } else {
+                    capitalCourant -= op.montant;
+                }
+                
+                dateDebut = new Date(op.date);
+            });
+            
+            const interetsTotal = periodes.reduce((sum, p) => sum + p.interets, 0);
+            const montantFinal = capitalCourant + interetsTotal;
+            
+            let html = `
+                <div class="result">
+                    <h3>Détail des Intérêts par Période</h3>
+            `;
+            
+            periodes.forEach((p, i) => {
+                html += `
+                    <div class="result-item">
+                        <div>
+                            <strong>Période ${i + 1}</strong><br>
+                            ${p.dateDebut.toLocaleDateString('fr-FR')} → ${p.dateFin.toLocaleDateString('fr-FR')}<br>
+                            Capital: ${p.capital.toFixed(2)} DT (${(p.duree * 365.25).toFixed(0)} jours)
+                        </div>
+                        <span>${p.interets.toFixed(2)} DT</span>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    <div class="result-item">
+                        <span><strong>Total des Intérêts:</strong></span>
+                        <span>${interetsTotal.toFixed(2)} DT</span>
+                    </div>
+                    <div class="result-item">
+                        <span><strong>Capital Final:</strong></span>
+                        <span>${capitalCourant.toFixed(2)} DT</span>
+                    </div>
+                    <div class="result-item">
+                        <span><strong>Montant Total (Capital + Intérêts):</strong></span>
+                        <span>${montantFinal.toFixed(2)} DT</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('resultatCompte').innerHTML = html;
+        }
+
+        function reinitialiser() {
+            compte.operations = [];
+            afficherOperations();
+            document.getElementById('resultatCompte').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
